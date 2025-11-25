@@ -1,0 +1,20 @@
+{% load static %}
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link href="{% static 'css/forms_theme.css' %}" rel="stylesheet">
+  <title>Éxito</title>
+</head>
+<body>
+  <main class="form-card" role="main" aria-live="polite">
+    <h2 style="margin:0 0 8px 0; font-size:1.05rem; color:var(--text)">Datos registrados</h2>
+    <p style="margin:0; color:var(--muted); font-size:0.92rem">Gracias. La información se guardó correctamente.</p>
+    <!-- botón para volver o ir al inicio -->
+    <div style="margin-top:14px;">
+      <a href="/" class="btn-primary" style="text-decoration:none; display:inline-block;">Volver</a>
+    </div>
+  </main>
+</body>
+</html>

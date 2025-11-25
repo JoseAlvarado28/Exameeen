@@ -1,0 +1,240 @@
+:root {
+  /* Nueva Paleta: Grises Oscuros, Antracita y Acero (Acento Oliva) */
+  --tactic-bg: #242424;           /* Fondo negro muy oscuro (Antracita, AHORA MÁS CLARO) */
+  --tactic-card: #424242;         /* Fondo del formulario (Gris oscuro, MÁS CLARO PARA ALTO CONTRASTE) */
+  --tactic-accent: #889955;       /* Verde oliva apagado (Acento principal, SÓLO para elementos clave) */
+  --tactic-accent-dark: #6b7941;  /* Verde musgo para hover */
+  --tactic-secondary: #a0a0a0;    /* Gris medio para texto secundario y botones de limpieza */
+  --tactic-text: #e6e6e6;         /* Texto claro */
+  --tactic-label: #a0a090;        /* Color de etiqueta suave (manteniendo un toque de oliva/gris) */
+  --tactic-border: #808080;        /* Borde: Gris medio claro (Alto contraste) */
+  --tactic-error: #cc5555;         /* Rojo militar apagado para errores */
+  --tactic-success: #55a855;       /* Verde claro para validación */
+}
+
+/* Base global y limpieza de fondo */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', 'Roboto', sans-serif;
+  background: var(--tactic-bg); /* Fondo Antracita */
+  margin: 0;
+  padding: 30px;
+  color: var(--tactic-text);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-image: none; 
+}
+
+/* Contenedor de la tarjeta (Marco principal más grueso y con mayor contraste) */
+.form-card {
+  background: var(--tactic-card); /* Fondo CLARO para que se distinga de body */
+  padding: 35px;
+  border-radius: 6px;
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.4), 0 3px 5px rgba(0, 0, 0, 0.2); 
+  border: 4px solid var(--tactic-border); /* 4px de grosor para máxima visibilidad */
+  max-width: 800px;
+  width: 95%;
+  margin: 20px auto;
+}
+
+/* Estilo del Título principal */
+.formulario h1 {
+  margin: 0 0 25px;
+  font-size: 28px;
+  color: var(--tactic-accent);
+  text-align: center;
+  text-transform: uppercase;
+  font-weight: 700;
+  border-bottom: 2px solid var(--tactic-border);
+  padding-bottom: 10px;
+}
+
+/* 📐 DISEÑO DE CUADRÍCULA Y AGRUPACIÓN DE CAMPOS */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+    gap: 20px; 
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    position: relative; /* Clave para el pop-up */
+}
+
+.form-group.full-width,
+.actions {
+    grid-column: 1 / -1;
+}
+
+.formulario label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--tactic-label);
+  font-size: 14px;
+  text-shadow: none;
+}
+
+/* Estilo de Inputs y Textareas (Marco de 3px) */
+.formulario input[type="text"],
+.formulario input[type="email"],
+.formulario input[type="password"],
+.formulario input[type="tel"],
+.formulario input[type="date"],
+.formulario textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 3px solid var(--tactic-border); /* 3px de grosor para inputs */
+  border-radius: 4px;
+  font-size: 16px;
+  color: var(--tactic-text);
+  background: var(--tactic-bg);
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.formulario textarea {
+  resize: vertical;
+  min-height: 90px;
+}
+
+.formulario input:focus,
+.formulario textarea:focus {
+  outline: none;
+  border-color: var(--tactic-accent);
+  box-shadow: 0 0 0 3px rgba(136, 153, 85, 0.4); 
+  background: #2a2a2a; /* Ligeramente más oscuro que el fondo (darker than #242424) */
+}
+
+/* LÓGICA DE VALIDACIÓN (Pop-up) */
+
+/* Aplicamos el estilo de error solo cuando el campo está inválido Y enfocado/activo */
+.formulario input:invalid:focus,
+.formulario input:not(:placeholder-shown):invalid {
+  border-color: var(--tactic-error);
+  box-shadow: 0 0 0 3px rgba(204, 85, 85, 0.4);
+}
+
+/* Estilo de VALIDACIÓN exitosa */
+.formulario input:not(:placeholder-shown):valid {
+    border-color: var(--tactic-success);
+}
+
+
+/* ESTILO DEL POP-UP (HINT y ERROR) */
+.formulario .hint,
+.formulario small.hint,
+.formulario small.error {
+  position: absolute;
+  top: -30px; 
+  left: 0;
+  z-index: 20;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease, top 0.3s ease;
+  
+  padding: 4px 8px;
+  border-radius: 4px; 
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.formulario small.hint {
+  background: var(--tactic-label);
+  color: #ffffff;
+}
+
+.formulario small.error {
+  background: var(--tactic-error);
+  color: white;
+}
+
+/* Mostrar Pop-ups (Se mantiene la lógica focus/invalid) */
+.form-group input:focus + .hint,
+.form-group textarea:focus + .hint,
+.form-group input:invalid:focus + small.error,
+.form-group textarea:invalid:focus + small.error {
+    opacity: 1;
+    top: -35px;
+}
+
+.form-group input:invalid + small.hint {
+    display: none;
+}
+.form-group textarea:invalid + small.hint {
+    display: none;
+}
+
+/* -- ESTILOS DE BOTONES -- */
+.actions {
+  display: flex;
+  gap: 15px;
+  margin-top: 30px;
+  justify-content: flex-end;
+}
+
+.btn-primary {
+  min-width: 140px;
+  background: var(--tactic-accent);
+  color: var(--tactic-bg);
+  border: none;
+  padding: 10px 20px;
+  border-radius: 4px;
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
+  box-shadow: 0 4px 6px rgba(136, 153, 85, 0.4);
+}
+
+.btn-primary:hover {
+  background: var(--tactic-accent-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 8px rgba(107, 121, 65, 0.5);
+}
+
+.formulario button.secondary {
+  background: var(--tactic-secondary);
+  color: var(--tactic-bg);
+  border: 1px solid var(--tactic-secondary);
+  box-shadow: none;
+}
+
+.formulario button.secondary:hover {
+  background: #b0b0b0;
+  transform: translateY(-1px);
+}
+
+.formulario button:active {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+
+/* RESPONSIVIDAD */
+@media (max-width: 768px) {
+  .formulario {
+    padding: 20px;
+  }
+  .form-grid {
+      grid-template-columns: 1fr;
+      gap: 15px;
+  }
+  .actions {
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 25px;
+  }
+  .formulario button {
+    width: 100%;
+  }
+}
